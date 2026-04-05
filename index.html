@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロフィール</title>
+  <style>
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    #lock-box {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 48px 40px;
+      text-align: center;
+      width: 320px;
+    }
+
+    #lock-box h2 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 24px;
+    }
+
+    #lock-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    #lock-input:focus {
+      border-color: #667eea;
+    }
+
+    #lock-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #lock-error {
+      color: #e11d48;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 48px 40px 32px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.7);
+      margin: 0 auto 16px;
+      overflow: hidden;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.05em;
+    }
+
+    .card-body {
+      padding: 32px 40px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .section-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: #f0f0ff;
+      color: #667eea;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .link-btn:hover {
+      opacity: 0.75;
+    }
+
+    .divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 0 0 28px;
+    }
+  </style>
+</head>
+<body>
+  <div id="lock-screen">
+    <div id="lock-box">
+      <h2>合言葉を入力してください</h2>
+      <input id="lock-input" type="password" placeholder="合言葉" autofocus>
+      <button id="lock-btn" onclick="checkPassword()">開く</button>
+      <p id="lock-error">合言葉が違います</p>
+    </div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById('lock-input').value;
+      if (input === 'aikotoba') {
+        document.getElementById('lock-screen').style.display = 'none';
+      } else {
+        document.getElementById('lock-error').style.display = 'block';
+        document.getElementById('lock-input').value = '';
+        document.getElementById('lock-input').focus();
+      }
+    }
+    document.getElementById('lock-input').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+  </script>
+
+  <div class="card">
+    <div class="card-header">
+      <img class="avatar" src="img/profimage.png" alt="菊池直子">
+      <div class="name">菊池 直子</div>
+      <div class="role">Operation Unit</div>
+    </div>
+
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">自己紹介</div>
+        <p class="section-text">
+          2020年中途入社。ストーリーセゾンチーム配属。コンテンツ→マーケと経て、このほどオペレーションチームへ。<br>
+          リプレイスのオペレーションおよび企画関連機能の精査・検証をメインに担当。<br>
+          <br>
+          入社前は2社でWebディレクター、フリーランスでWebコンテンツ制作をメインに受託していました。
+        </p>
+      </div>
+
+      <div class="divider" style="display:none;"></div>
+
+      <div class="section" style="display:none;">
+        <div class="section-title">趣味</div>
+        <div class="skills">
+          <span class="skill-tag">相撲</span>
+          <span class="skill-tag">料理</span>
+          <a href="https://conaophoto.myportfolio.com/" target="_blank" style="text-decoration:none;display:inline-flex;"><span class="skill-tag">カメラ</span></a>
+          <span class="skill-tag">おもちゃ集め（フィギュア）</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section">
+        <div class="section-title">スキル</div>
+        <div class="skills">
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span>
+          <span class="skill-tag">Premiere Pro</span>
+          <a href="https://conaophoto.myportfolio.com/" target="_blank" style="text-decoration:none;color:inherit;display:inline-flex;"><span class="skill-tag">撮影</span></a>
+          <span class="skill-tag">ライティング</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section">
+        <div class="section-title">関心・学習中</div>
+        <div class="skills">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">AI（Adobe Firefly、Claude Code）</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section">
+        <div class="section-title">Will / Can / Must</div>
+        <div class="quadrant-wrap">
+          <svg viewBox="0 0 480 495" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto;">
+
+            <!-- Will（上・紫） -->
+            <circle cx="240" cy="190" r="90" fill="#667eea" opacity="0.12"/>
+            <circle cx="240" cy="190" r="90" fill="none" stroke="#667eea" stroke-width="2"/>
+
+            <!-- Can（左下・緑） -->
+            <circle cx="168" cy="310" r="90" fill="#16a34a" opacity="0.10"/>
+            <circle cx="168" cy="310" r="90" fill="none" stroke="#16a34a" stroke-width="2"/>
+
+            <!-- Must（右下・オレンジ） -->
+            <circle cx="312" cy="310" r="90" fill="#f97316" opacity="0.10"/>
+            <circle cx="312" cy="310" r="90" fill="none" stroke="#f97316" stroke-width="2"/>
+
+            <!-- 円内ラベル（各円の中央） -->
+            <text x="240" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">Will</text>
+            <text x="168" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Can</text>
+            <text x="312" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">Must</text>
+
+            <!-- コネクター線 -->
+            <line x1="240" y1="100" x2="240" y2="68" stroke="#4338ca" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="104" y1="374" x2="65" y2="428" stroke="#15803d" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="376" y1="374" x2="415" y2="428" stroke="#c2410c" stroke-width="1" stroke-dasharray="3,2"/>
+
+            <!-- 外部ラベル: Will（上） -->
+            <text x="240" y="57" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">AI・ツール・技術</text>
+
+            <!-- 外部ラベル: Can（左下） -->
+            <text x="65" y="442" text-anchor="start" font-size="11" font-weight="600" fill="#15803d">コンテンツ制作</text>
+            <text x="65" y="458" text-anchor="start" font-size="11" font-weight="600" fill="#15803d">品質管理・運営</text>
+
+            <!-- 外部ラベル: Must（右下） -->
+            <text x="415" y="442" text-anchor="end" font-size="11" font-weight="600" fill="#c2410c">会社理解・社内調整</text>
+            <text x="415" y="458" text-anchor="end" font-size="11" font-weight="600" fill="#c2410c">数字・マネジメント</text>
+
+          </svg>
+        </div>
+        <p class="section-text" style="margin-top:16px; color:#666; font-size:14px; line-height:1.8; border-left:3px solid #667eea; padding-left:12px;">
+          ・決まったものを形にするために推し進めていく、細部の仕上がりや機能を精査していくなどは向いている業務と認識していますので、リプレイス業務において発揮できればと思います。<br>
+          <br>
+          ・会社理解が薄く、部門連携によるビジネスの広がりをイメージしきれなかったり、部門外のどこの誰とどうアクションをとっていくのかなどの理解・経験の乏しさを認識しています。リプレイスを進めていく中でも他部門との連携や確認が必須な面が増えてくるかと思うので、新体制の中で強化していければと思います。
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
